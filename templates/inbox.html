@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Mail Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .app {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background: #1f4e78;
+            color: white;
+            height: 100vh;
+            padding: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            margin: 10px 0;
+            text-decoration: none;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border-left: 6px solid #ccc;
+        }
+
+        .priority-High { border-left-color: red; }
+        .priority-Medium { border-left-color: orange; }
+        .priority-Low { border-left-color: green; }
+
+        .title { font-weight: bold; }
+        .meta { font-size: 12px; color: gray; margin-top: 5px; }
+        .summary { font-size: 13px; margin-top: 8px; color: #444; }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: #1f4e78;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="sidebar">
+        <h3>📧 AI Mail</h3>
+
+        <a href="/">All</a>
+        <a href="/?filter=High">🔴 High</a>
+        <a href="/?filter=Medium">🟠 Medium</a>
+        <a href="/?filter=Low">🟡 Low</a>
+    </div>
+
+    <div class="main">
+
+        {% for task in tasks %}
+
+        <div class="card priority-{{ task.priority }}">
+
+            <div class="title">{{ task.subject }}</div>
+
+            <div class="meta">
+                {{ task.sender }} | {{ task.date }}
+            </div>
+
+            <div class="summary">
+                {{ task.summary }}
+            </div>
+
+            <div class="meta">
+                Priority: {{ task.priority }} | Status: {{ task.status }}
+            </div>
+
+            {% if task.status != "Completed" %}
+                <a class="btn" href="/complete/{{ task.id }}">Mark Done</a>
+            {% else %}
+                <a class="btn" style="background: gray;" href="/undo/{{ task.id }}">Undo</a>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
